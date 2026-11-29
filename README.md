@@ -76,3 +76,10 @@ k6 run k6/load-test.js
         ├── service/OptimizedHierarchyService.java       # Semaphore Bulkhead + Batch/CTE
         └── controller/BenchmarkController.java
 ```
+
+---
+
+## Architecture Audits & Consulting
+* **15-Min B2B Discovery Call (EU / US East Overlap):** [Calendly](https://calendly.com/shivam681992/15-min-architecture-performance-audit-discovery)
+* **Async Query Plan Reviews, Runbooks & 1:1 Mocks:** [topmate.io/shivam681992](https://topmate.io/shivam681992/)
+* **LinkedIn:** [linkedin.com/in/shivam681992](https://linkedin.com/in/shivam681992)
