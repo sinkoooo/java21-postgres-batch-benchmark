@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: java21-postgres-batch-benchmark
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:benchmark}?reWriteBatchedInserts=true
+    username: ${DB_USER:bench}
+    password: ${DB_PASS:bench}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: bench-hikari-pool
+      # Intentionally sized per Postgres core/spindle formula (avoid pool exhaustion under Virtual Threads)
+      maximum-pool-size: ${HIKARI_MAX_POOL:16}
+      minimum-idle: 4
+      connection-timeout: 5000
+      leak-detection-threshold: 10000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        generate_statistics: true
+        jdbc:
+          fetch_size: 200
+        # Note: Even if batch_size is set, GenerationType.IDENTITY disables INSERT batching in Naive JPA path
+        order_inserts: true
+        order_updates: true
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+benchmark:
+  batch-chunk-size: 500
+  concurrency-permits: 12
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
