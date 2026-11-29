@@ -35,7 +35,7 @@ jobs:
           cache: 'maven'
 
       - name: Run Integration & Parity Tests (Embedded PostgreSQL Mode)
-        run: ./mvnw test -B
+        run: chmod +x mvnw && ./mvnw test -B
 
       - name: Package Production Boot JAR
         run: ./mvnw package -DskipTests -B
